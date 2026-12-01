@@ -1,5 +1,6 @@
 body {
-    background:black;
+    background: rgb(7, 7, 75);
+    font-family: monospace;
     color: white;
     display: flex;
     flex-direction: column;
@@ -10,7 +11,7 @@ body {
 }
 
 button {
-    background: #000000;
+    background: #040576;
     padding: 10px;
     color: white;
     font-family: monospace;
@@ -19,15 +20,16 @@ button {
     border: none;
     border-radius: 10px;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 button:hover {
-    outline: 1px solid white;
+    transform: translate(-5px, -5px);
+    box-shadow: 5px 5px 0px black;
 }
 
 canvas {
-    /* image-rendering: pixelated; */
-    background-color: #000000;
+    background-color: #181544;
     border: 1px solid white;
 }
 
@@ -44,4 +46,10 @@ textarea {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+#difficulty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }

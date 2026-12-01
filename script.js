@@ -14,6 +14,7 @@ let cHeight = 300
 canvas.width = cWidth
 canvas.height = cHeight
 
+
 let gameLost = false
 let displayingGameLost = false
 
@@ -45,8 +46,6 @@ const gameLose = (score) => {
     }
 }
 
-const playerImage = new Image()
-playerImage.src = './apple.svg'
 class player {
     constructor() {
         this.resetStats = {
@@ -65,7 +64,6 @@ class player {
         this.direction = 'up'
     }
     drawPlayer() {
-        // ctx.drawImage(playerImage, this.x, this.y, this.width, this.height)
         ctx.fillStyle = 'rgb(0, 140, 255)'
         ctx.fillRect(this.x, this.y, this.width, this.height)
     }
@@ -123,9 +121,6 @@ class player {
     }
 }
 
-
-const blockImage = new Image()
-blockImage.src = './doctor.jpg'
 class block {
     constructor() {
         this.resetStats = {
@@ -143,7 +138,6 @@ class block {
         this.maxSize = 60
     }
     drawBlock(){
-        // ctx.drawImage(blockImage, this.x, this.y, this.width, this.height)
         ctx.fillStyle = '#d400ff'
         ctx.fillRect(this.x, this.y, this.width, this.height)
     }
@@ -197,11 +191,27 @@ class scoreBoard {
     }
 }
 
+let currentFps = 0
+let fps = 0
+
+const displayFPS = () => {
+    ctx.fillStyle = "#ffffff"
+    ctx.fillText(currentFps + " Fps", cWidth - 90, 30)
+}
+
+setInterval(() => {
+    currentFps = fps
+    fps = 0
+}, 1000);
+
 let b1 = new block()
 let p = new player()
 let s = new scoreBoard()
+
 const draw = () => {
+    fps += 1
     ctx.clearRect(0, 0, cWidth, cHeight)
+    displayFPS()
     s.draw()
     if (!gameLost) {
         p.draw()
@@ -237,10 +247,11 @@ setInterval(() => {
     }
 }, 100)
 
+
 document.addEventListener('keydown', (ev) => {
     switch (ev.key) {
         case "ArrowUp":
-            p.setDirection('up')
+           p.setDirection('up')
         break
         case "ArrowDown":
             p.setDirection('down')
@@ -251,9 +262,10 @@ document.addEventListener('keydown', (ev) => {
             } else {
                 p.setDirection('up')
             }
+        break
     }
 })
-
+            
 canvas.addEventListener('click', () => {
     if (p.direction == 'up') {
         p.setDirection('down')
@@ -261,5 +273,5 @@ canvas.addEventListener('click', () => {
         p.setDirection('up')
     }
 })
-    
+
 draw()
