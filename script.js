@@ -64,7 +64,7 @@ class player {
         this.direction = 'up'
     }
     drawPlayer() {
-        ctx.fillStyle = 'rgb(0, 140, 255)'
+        ctx.fillStyle = 'rgb(98, 164, 218)'
         ctx.fillRect(this.x, this.y, this.width, this.height)
     }
     setMoving(bool) {
@@ -138,7 +138,7 @@ class block {
         this.maxSize = 60
     }
     drawBlock(){
-        ctx.fillStyle = '#d400ff'
+        ctx.fillStyle = '#81221d'
         ctx.fillRect(this.x, this.y, this.width, this.height)
     }
     moveBlock(){
